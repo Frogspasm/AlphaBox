@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "name": "AlphaBox_Fader",
+  "type": "fader",
+  "base": "cyan",
+  "colours": {
+    "track": "ff363b43",
+    "accent": "ff19c6e0",
+    "thumb": "ff4a5059",
+    "outline": "ff15171a"
+  },
+  "outlineWidth": 1,
+  "shadow": 0,
+  "highlight": 0,
+  "capLength": 16,
+  "capWidth": 30,
+  "capLine": 2,
+  "capRamp": [
+    [
+      0,
+      0.62
+    ],
+    [
+      1,
+      0.38
+    ]
+  ],
+  "capRampVertical": true,
+  "vertical": true
+}

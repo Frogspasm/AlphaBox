@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "name": "AlphaBox_Switch",
+  "type": "switch",
+  "base": "cyan",
+  "colours": {
+    "body": "ff262a30",
+    "accent": "ff19c6e0",
+    "outline": "ff363b43"
+  },
+  "outlineWidth": 1,
+  "shadow": 0,
+  "highlight": 0
+}

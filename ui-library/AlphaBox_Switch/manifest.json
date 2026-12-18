@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "name": "AlphaBox_Switch",
+  "type": "switch",
+  "base": "cyan",
+  "source": "eb3a6359b01ddbfb3aa94d87b3a49bc28aeecbb660060bc7927a52b981121d4c",
+  "renderer": 3,
+  "valueStyle": null,
+  "assets": {
+    "toggle_on": {
+      "file": "toggle_on.png",
+      "width": 64,
+      "height": 32,
+      "frames": 1
+    },
+    "toggle_off": {
+      "file": "toggle_off.png",
+      "width": 64,
+      "height": 32,
+      "frames": 1
+    },
+    "seg2_on": {
+      "file": "seg2_on.png",
+      "width": 122,
+      "height": 40,
+      "frames": 1
+    },
+    "seg2_off": {
+      "file": "seg2_off.png",
+      "width": 122,
+      "height": 40,
+      "frames": 1
+    },
+    "seg3_on": {
+      "file": "seg3_on.png",
+      "width": 80,
+      "height": 40,
+      "frames": 1
+    },
+    "seg3_off": {
+      "file": "seg3_off.png",
+      "width": 80,
+      "height": 40,
+      "frames": 1
+    },
+    "seg4_on": {
+      "file": "seg4_on.png",
+      "width": 58,
+      "height": 40,
+      "frames": 1
+    },
+    "seg4_off": {
+      "file": "seg4_off.png",
+      "width": 58,
+      "height": 40,
+      "frames": 1
+    }
+  }
+}

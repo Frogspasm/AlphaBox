@@ -1,0 +1,901 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://github.com/pgoodliffe/plugin-vibecode-sdk/schemas/ui.schema.json",
+    "title": "MPC plugin UI layout (ui.json)",
+    "description": "Optional layout spec consumed by tools/gen_ui.py to generate the MPC 'Plugin Skins' (TUI.json + Q-Links.json). Each page is one tab on the MPC screen with a 4 x 4 grid of controls laid out in reading order (the MPC itself does not require a grid, but the hardware knobs work in groups of four and the focus rectangle wraps each group, so treat each row or column of four as one related block); each control is bound to one plugin parameter (by the name the plugin reports) and to the Q-Link knob under its column. Without ui.json, gen_ui.py lays out all parameters automatically, 16 per page.",
+    "type": "object",
+    "required": [
+        "pages"
+    ],
+    "properties": {
+        "pages": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "description": "Tabs, in order. The first page is shown when the plugin opens.",
+            "items": {
+                "$ref": "#/definitions/page"
+            }
+        },
+        "qlinkGroups": {
+            "type": "string",
+            "enum": [
+                "columns",
+                "rows"
+            ],
+            "default": "columns",
+            "description": "Whether a Q-Link group of four knobs (and the rectangle the MPC draws around it) is a column or a row of the 4 x 4 grid. One choice for the whole plugin."
+        },
+        "style": {
+            "type": "object",
+            "description": "Colours as 8-digit ARGB hex strings (alpha first). All optional.",
+            "properties": {
+                "background": {
+                    "$ref": "#/definitions/argb",
+                    "description": "Tab background colour. Default ff1e1d1e (near black)."
+                },
+                "accent": {
+                    "$ref": "#/definitions/argb",
+                    "description": "Focus outline colour. Default ffd31145 (MPC red); follows the kit accent when a kit is used and this is not set."
+                },
+                "text": {
+                    "$ref": "#/definitions/argb",
+                    "description": "Value text / heading colour. Default ffffffff."
+                },
+                "muted": {
+                    "$ref": "#/definitions/argb",
+                    "description": "Parameter name colour. Default ff9a9a9e. Text needs 4.5:1 contrast against the background (docs/ui-design.md)."
+                }
+            },
+            "additionalProperties": false
+        },
+        "drawnBy": {
+            "type": "object",
+            "description": "A two-value choice parameter and the value at which the plugin draws its own pages (a screen overlay, screen_overlay.h): the skin then hides its pictures and controls, and each control gets a clear twin that takes its touches. A control of this parameter stays a skin control in both modes.",
+            "required": ["param"],
+            "properties": {
+                "param": {"type": "string", "minLength": 1},
+                "choice": {"type": "string"},
+                "index": {"type": "integer", "minimum": 0}
+            },
+            "oneOf": [{"required": ["choice"]}, {"required": ["index"]}],
+            "additionalProperties": false
+        },
+        "kit": {
+            "description": "Film-strip kit for \"knob\", \"fader\" and \"switch\" widgets (see ui-kit/README.md): a theme name, or an object with a theme and/or an accent colour. Assumed \"mpc-red\" when any kit widget is used without it.",
+            "oneOf": [
+                {
+                    "type": "string",
+                    "enum": [
+                        "mpc-red",
+                        "amber",
+                        "cyan",
+                        "lime",
+                        "violet",
+                        "mono"
+                    ]
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "theme": {
+                            "type": "string",
+                            "enum": [
+                                "mpc-red",
+                                "amber",
+                                "cyan",
+                                "lime",
+                                "violet",
+                                "mono"
+                            ],
+                            "default": "mpc-red"
+                        },
+                        "accent": {
+                            "$ref": "#/definitions/argb",
+                            "description": "Accent colour for arcs, fills and lit buttons (ARGB). Also used for the focus ring unless style.accent is set."
+                        }
+                    },
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "knobImage": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional PNG film strip (vertical strip of frames) in the project's assets/ folder (build.py copies assets/ into Plugin Skins/), used by every \"knob\" widget instead of the kit knob. tools/make_knob.py can generate a plain one.",
+            "examples": [
+                "knob.png"
+            ]
+        },
+        "knobFrames": {
+            "type": "integer",
+            "minimum": 2,
+            "default": 127,
+            "description": "Number of frames in knobImage."
+        },
+        "mpe": {
+            "description": "Only for plugins that call enableMpe(). The generator adds a page, \"MPE\" (MIDI Settings and MPE Performance), as a sub-page of one of your pages, with an \"MPE\" button at the top right of that page to open it. Leave this out for the defaults (the first page, button at x 1141, y 2). false: no MPE page (the build warns, since the MPE settings can then only be reached from the MPC's own menus). Ignored, with a note, for a plugin without MPE.",
+            "oneOf": [
+                {
+                    "const": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "page": {
+                            "description": "The page that holds the MPE page: its name or 0-based index. Default: the first page.",
+                            "oneOf": [
+                                {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                {
+                                    "type": "integer",
+                                    "minimum": 0
+                                }
+                            ]
+                        },
+                        "button": {
+                            "description": "Where the 120 x 32 \"MPE\" button sits on that page: true (default, top right), false (no button: only for a full skin that opens the page some other way) or the button's top-left corner in pixels on the 1280 x 628 page.",
+                            "oneOf": [
+                                {
+                                    "type": "boolean"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "x": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1160
+                                        },
+                                        "y": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 596
+                                        }
+                                    },
+                                    "additionalProperties": false
+                                }
+                            ]
+                        }
+                    },
+                    "additionalProperties": false
+                }
+            ],
+            "examples": [
+                {
+                    "page": "OSC",
+                    "button": {
+                        "x": 1141,
+                        "y": 2
+                    }
+                },
+                false
+            ]
+        }
+    },
+    "additionalProperties": false,
+    "definitions": {
+        "argb": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}$",
+            "examples": [
+                "ff1e1d1e"
+            ]
+        },
+        "page": {
+            "type": "object",
+            "required": [
+                "controls"
+            ],
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Tab label shown over the function key. Keep it to 8 characters or fewer. Defaults to the page number."
+                },
+                "background": {
+                    "type": "string",
+                    "pattern": "\\.png$",
+                    "description": "Optional PNG file name from the project's assets/ folder (build.py copies it into Plugin Skins/), drawn behind this page's controls over the background colour."
+                },
+                "art": {
+                    "type": "array",
+                    "description": "Optional pictures placed anywhere on the page, drawn in order over the background and under the controls.",
+                    "items": {
+                        "$ref": "#/definitions/art"
+                    }
+                },
+                "controls": {
+                    "type": "array",
+                    "maxItems": 40,
+                    "description": "Up to 16 controls filling a 4 x 4 grid in reading order (row by row), 32 on an \"8x4\" page, 40 on a \"10x4\" page. On a 4 x 4 page slot (row r, column c) is driven by hardware Q-Link 13 + c - 4r.",
+                    "items": {
+                        "$ref": "#/definitions/control"
+                    }
+                },
+                "qlinks": {
+                    "type": "object",
+                    "description": "Q-Link overrides for this page: Q-Link number (\"1\" to \"16\") -> parameter name, or null for none. Q-Links not listed drive the control in their slot.",
+                    "patternProperties": {
+                        "^([1-9]|1[0-6])$": {
+                            "type": [
+                                "string",
+                                "null"
+                            ]
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "grid": {
+                    "type": "string",
+                    "enum": [
+                        "4x4",
+                        "8x4",
+                        "10x4",
+                        "8x6",
+                        "8x7"
+                    ],
+                    "default": "4x4",
+                    "description": "\"4x4\": 16 slots. \"8x4\": 32 smaller slots (150 x 130) on one screen, for knobs, buttons, on/off switches, text and display widgets. The Q-Links reach them in four 2 x 4 sections (sub-tabs that draw the same screen): the page button moves between sections, the Q-Link button between a section's two rows. \"10x4\": 40 slots (120 x 130), 10 columns and 4 rows, for the same widgets. The Q-Links reach them in three sections (columns 1-4, 5-8, 9-10), each using its columns as banks 1 to 4: the page button moves to the next section, the Q-Link button through its columns. \"8x6\" and \"8x7\": the 8x4 top and bottom rows with four (62 px) or five (56 px) half rows between them, for display widgets such as readout fields; they need their own \"sections\". \"sections\" replaces those defaults with your own. A compact page takes no \"qlinks\", \"qlinkBounds\", \"sequencer\" or \"free\" layout."
+                },
+                "sections": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 8,
+                    "description": "An 8x4 or 10x4 page's own Q-Link sections, in page-button order (each a sub-tab drawing the same screen). Leave out for the grid's default sections.",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "maxLength": 40,
+                                "description": "Shown only in the layout editor."
+                            },
+                            "qlinks": {
+                                "type": "object",
+                                "description": "Q-Link number (\"1\" to \"16\") -> parameter name. Q-Links not listed drive nothing in this section.",
+                                "patternProperties": {
+                                    "^([1-9]|1[0-6])$": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    }
+                                },
+                                "additionalProperties": false
+                            }
+                        },
+                        "additionalProperties": false
+                    }
+                },
+                "layout": {
+                    "type": "string",
+                    "enum": [
+                        "grid",
+                        "free"
+                    ],
+                    "default": "grid",
+                    "description": "\"grid\": controls sit in the 4 x 4 slots. \"free\": a control may give its own \"x\" and \"y\"; one without them stays in its slot. A control's place in \"controls\" still decides which Q-Link drives it."
+                },
+                "drawnButtons": {
+                    "type": "array",
+                    "description": "With \"drawnBy\": clear buttons, shown only while the plugin draws its pages, for buttons the plugin draws beyond the page's 16 controls. A tap sets the two-value parameter to its second value; the plugin acts and puts it back. 4 x 4 pages only.",
+                    "items": {
+                        "type": "object",
+                        "required": ["param", "x", "y", "w", "h"],
+                        "additionalProperties": false,
+                        "properties": {
+                            "param": {"type": "string"},
+                            "x": {"type": "integer", "minimum": 0},
+                            "y": {"type": "integer", "minimum": 0},
+                            "w": {"type": "integer", "minimum": 1},
+                            "h": {"type": "integer", "minimum": 1}
+                        }
+                    }
+                },
+                "qlinkBounds": {
+                    "description": "The rectangles the MPC lights for the active Q-Link bank. Leave out for automatic (the grid's columns or rows; on a free page, fitted round each bank's controls). \"off\" for no highlight, or four [x, y, w, h] rectangles in tab pixels, one per bank.",
+                    "oneOf": [
+                        {
+                            "type": "string",
+                            "enum": [
+                                "auto",
+                                "off"
+                            ]
+                        },
+                        {
+                            "type": "array",
+                            "minItems": 4,
+                            "maxItems": 4,
+                            "items": {
+                                "type": "array",
+                                "minItems": 4,
+                                "maxItems": 4,
+                                "items": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                }
+                            }
+                        }
+                    ]
+                },
+                "qlinkBanks": {
+                    "type": "string",
+                    "enum": [
+                        "columns",
+                        "rows"
+                    ],
+                    "default": "columns",
+                    "description": "How a model with 4 Q-Links (MPC One, Live) steps through the page (or each section of a compact page): \"columns\" (bank 1 = left column, Q13 Q9 Q5 Q1) or \"rows\" (bank 1 = top row, Q13 Q14 Q15 Q16). Defaults to \"rows\" on 8x4 pages and sequencer pages."
+                },
+                "sequencerOptions": {
+                    "type": "object",
+                    "description": "How a step-sequencer page (\"sequencer\": \"bass\") is drawn. Sizes are tab pixels; colours are AARRGGBB.",
+                    "properties": {
+                        "keyHeight": {
+                            "type": "number",
+                            "minimum": 100,
+                            "maximum": 250,
+                            "default": 165,
+                            "description": "Height of the piano keys."
+                        },
+                        "buttonHeight": {
+                            "type": "number",
+                            "minimum": 48,
+                            "maximum": 80,
+                            "default": 68,
+                            "description": "Height of the octave and accent / slide / rest buttons."
+                        },
+                        "colours": {
+                            "type": "object",
+                            "properties": {
+                                "cell": {
+                                    "type": "string",
+                                    "pattern": "^[0-9a-fA-F]{8}$"
+                                },
+                                "beat": {
+                                    "type": "string",
+                                    "pattern": "^[0-9a-fA-F]{8}$"
+                                },
+                                "line": {
+                                    "type": "string",
+                                    "pattern": "^[0-9a-fA-F]{8}$"
+                                },
+                                "ink": {
+                                    "type": "string",
+                                    "pattern": "^[0-9a-fA-F]{8}$"
+                                },
+                                "soft": {
+                                    "type": "string",
+                                    "pattern": "^[0-9a-fA-F]{8}$"
+                                },
+                                "white": {
+                                    "type": "string",
+                                    "pattern": "^[0-9a-fA-F]{8}$"
+                                },
+                                "black": {
+                                    "type": "string",
+                                    "pattern": "^[0-9a-fA-F]{8}$"
+                                }
+                            },
+                            "additionalProperties": false
+                        },
+                        "buttonElement": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "A switch or button element of the UI library (ui-library/<name>) whose look the page's buttons take: the kit face with its gradient and the element's highlight band (width, spread, fade, softness). Colours follow the layout's kit, with the element's own colour choices on top; lit buttons show the accent, strongest at the edges so captions stay readable. Leave it out for the standard flat buttons."
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "banks": {
+                    "type": "boolean",
+                    "const": true,
+                    "description": "The BANKS page for plugins that use framework/mpc_banks.h: the generator draws the bank and program lists, buttons, naming keyboard and delete confirm screen. \"controls\" must be empty."
+                },
+                "bankOptions": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "description": "How a BANKS page (\"banks\": true) is drawn: a ready-made look, then single colours (AARRGGBB) on top.",
+                    "properties": {
+                        "look": {
+                            "type": "string",
+                            "enum": [
+                                "navy",
+                                "mpc",
+                                "kit"
+                            ],
+                            "default": "navy",
+                            "description": "\"navy\": as the sequencer pages. \"mpc\": greys with white names. \"kit\": greys with the names in the kit accent."
+                        },
+                        "corners": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 200,
+                            "description": "Corner radius of the buttons, tiles and panels, in pixels (0: square). Never more than half a button's height. Leave it out for fully round buttons."
+                        },
+                        "colours": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "panel": {
+                                    "type": "string",
+                                    "pattern": "^[0-9a-fA-F]{8}$",
+                                    "description": "Button, tile and readout fill."
+                                },
+                                "outline": {
+                                    "type": "string",
+                                    "pattern": "^[0-9a-fA-F]{8}$",
+                                    "description": "Their outlines."
+                                },
+                                "highlight": {
+                                    "type": "string",
+                                    "pattern": "^[0-9a-fA-F]{8}$",
+                                    "description": "Lit (pressed) buttons. Default: the style accent."
+                                },
+                                "name": {
+                                    "type": "string",
+                                    "pattern": "^[0-9a-fA-F]{8}$",
+                                    "description": "Bank and program names."
+                                },
+                                "heading": {
+                                    "type": "string",
+                                    "pattern": "^[0-9a-fA-F]{8}$",
+                                    "description": "BANK / PROGRAM headings and page counts."
+                                },
+                                "text": {
+                                    "type": "string",
+                                    "pattern": "^[0-9a-fA-F]{8}$",
+                                    "description": "Button captions and the status line. Default: the style text colour."
+                                },
+                                "warning": {
+                                    "type": "string",
+                                    "pattern": "^[0-9a-fA-F]{8}$",
+                                    "description": "\"Are you sure?\" on the delete screen. Default: the style accent."
+                                },
+                                "background": {
+                                    "type": "string",
+                                    "pattern": "^[0-9a-fA-F]{8}$",
+                                    "description": "The page behind it all. Default: the style background."
+                                }
+                            }
+                        },
+                        "buttonElement": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "A switch or button element of the UI library (ui-library/<name>) whose look the page's buttons take: the kit face with its gradient and the element's highlight band (width, spread, fade, softness). Colours follow the layout's kit, with the element's own colour choices on top; lit buttons show the accent, strongest at the edges so captions stay readable. Leave it out for the standard flat buttons."
+                        }
+                    }
+                },
+                "sequencer": {
+                    "type": "string",
+                    "enum": [
+                        "bass",
+                        "drums",
+                        "song"
+                    ],
+                    "description": "Makes the page a step-sequencer page drawn by the generator; its controls must be empty."
+                }
+            },
+            "additionalProperties": false
+        },
+        "control": {
+            "description": "Either a parameter name (string) for a default slider, or an object.",
+            "oneOf": [
+                {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "A parameter name as reported by the plugin (see build/params.json), shown as a generic slider; or the word \"empty\" for a blank slot."
+                },
+                {
+                    "$ref": "#/definitions/controlObject"
+                }
+            ]
+        },
+        "controlObject": {
+            "type": "object",
+            "properties": {
+                "param": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Parameter name exactly as the plugin reports it (case-insensitive fallback). Required for every widget except \"empty\", \"text\", \"envelope\" and \"path\"."
+                },
+                "widget": {
+                    "type": "string",
+                    "enum": [
+                        "slider",
+                        "knob",
+                        "fader",
+                        "switch",
+                        "button",
+                        "empty",
+                        "text",
+                        "plotter",
+                        "meter",
+                        "envelope",
+                        "path",
+                        "readout"
+                    ],
+                    "default": "slider",
+                    "description": "\"knob\": film-strip knob with name and value (kit). \"fader\": horizontal film-strip fader under a name/value header (kit). \"switch\": toggle for a bool parameter or 2-4 captioned segment buttons for a choice parameter (kit). \"slider\": the MPC's plain generic name + value bar (works for every parameter kind, but looks out of place beside kit widgets: avoid it in a themed UI; use \"knob\" with overlay \"menu\" for long choice lists). \"empty\": leave the slot blank. \"text\": a static heading (needs \"text\"). \"button\": push button for a bool parameter or a choice of two values (lit = the second value). \"plotter\": a scrolling trace of a display-only parameter (needs \"min\" and \"max\"). \"meter\": a level bar of a display-only parameter. \"envelope\": an editable envelope curve, one parameter per stage (\"envelope\", \"params\"; no \"param\"). \"path\": a vector shape (\"path\", or a path element; no \"param\"). \"readout\": a dark panel showing the parameter's value text (a preset name, a message); \"labelStyle\" styles that text and \"colour\" sets its colour. Plotter, meter, envelope, path and readout have no Q-Link and may set their own size (\"w\", \"h\")."
+                },
+                "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1002,
+                    "description": "On a page with \"layout\": \"free\": the left edge of the control's 278 x 107 box, in tab pixels. Give \"x\" and \"y\" together."
+                },
+                "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 521,
+                    "description": "On a page with \"layout\": \"free\": the top edge of the control's 278 x 107 box, in tab pixels."
+                },
+                "dx": {
+                    "type": "integer",
+                    "minimum": -1280,
+                    "maximum": 1280,
+                    "default": 0,
+                    "description": "On a grid page (4x4, 8x4 or 10x4): moves the control this many pixels right of its slot (negative: left). It keeps its slot's Q-Link. The moved box must stay on the tab. Not on a \"free\" page (use \"x\")."
+                },
+                "dy": {
+                    "type": "integer",
+                    "minimum": -628,
+                    "maximum": 628,
+                    "default": 0,
+                    "description": "On a grid page: moves the control this many pixels down from its slot (negative: up). See \"dx\"."
+                },
+                "w": {
+                    "type": "integer",
+                    "minimum": 20,
+                    "maximum": 1280,
+                    "description": "Plotter, meter, envelope and path only: the width of the control's box in tab pixels (default 278)."
+                },
+                "h": {
+                    "type": "integer",
+                    "minimum": 20,
+                    "maximum": 628,
+                    "description": "Plotter, meter, envelope and path only: the height of the control's box in tab pixels (default 107). A name band of 28 px is taken from the bottom unless \"label\" is \"\"."
+                },
+                "polarity": {
+                    "type": "string",
+                    "enum": [
+                        "auto",
+                        "unipolar",
+                        "bipolar"
+                    ],
+                    "default": "auto",
+                    "description": "For \"knob\" and \"fader\": draw the value from the minimum (unipolar) or from the centre (bipolar). \"auto\" picks bipolar when the parameter's default is the centre of its range and its value text reads as zero."
+                },
+                "text": {
+                    "type": "string",
+                    "description": "Heading text for \"widget\": \"text\"."
+                },
+                "labelPos": {
+                    "type": "string",
+                    "enum": ["top", "bottom"],
+                    "default": "bottom",
+                    "description": "A readout's name: in a band under the box (bottom) or above it (top)."
+                },
+                "panelColour": {
+                    "type": "string",
+                    "pattern": "^[0-9a-fA-F]{8}$",
+                    "description": "Readout only: the panel's fill, ARGB hex (default ff0b0b0c)."
+                },
+                "edgeColour": {
+                    "type": "string",
+                    "pattern": "^[0-9a-fA-F]{8}$",
+                    "description": "Readout only: the panel's outline, ARGB hex (default ff3a3a3d)."
+                },
+                "dimWhen": {
+                    "type": "object",
+                    "description": "Same form as visibleWhen. While it holds the control is dimmed: a 50 % panel over a knob, fader, switch, button or slider; a readout is drawn at \"opacity\". \"not\": true dims while the parameter is not at that choice.",
+                    "properties": {
+                        "param": {"type": "string"},
+                        "choice": {"type": "string"},
+                        "index": {"type": "integer", "minimum": 0},
+                        "not": {"type": "boolean"},
+                        "opacity": {"type": "number", "minimum": 0.05, "maximum": 0.95, "default": 0.5}
+                    },
+                    "required": ["param"],
+                    "additionalProperties": false
+                },
+                "overlay": {
+                    "type": "string",
+                    "enum": [
+                        "knob",
+                        "menu"
+                    ],
+                    "default": "knob",
+                    "description": "Overlay opened by double-click / Enter: a large knob editor, or a menu list (the default for \"switch\"; use it for long choice lists)."
+                },
+                "touch": {
+                    "type": "object",
+                    "description": "With drawnBy: where the control's clear twin takes touches, in px from its slot (default: the whole control). A switch's values share the rectangle as a grid of cols columns.",
+                    "properties": {
+                        "x": {"type": "integer"}, "y": {"type": "integer"},
+                        "w": {"type": "integer", "minimum": 8}, "h": {"type": "integer", "minimum": 8},
+                        "cols": {"type": "integer", "minimum": 1}
+                    },
+                    "additionalProperties": false
+                },
+                "visibleWhen": {
+                    "type": "object",
+                    "description": "Show this control only while a choice/bool parameter has a given value (IndexedEnabling).",
+                    "required": [
+                        "param"
+                    ],
+                    "properties": {
+                        "param": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "Name of the choice or bool parameter to test."
+                        },
+                        "choice": {
+                            "type": "string",
+                            "description": "The choice label that makes this control visible (e.g. \"Dual\"; for bool parameters \"Off\"/\"On\")."
+                        },
+                        "index": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "description": "Alternative to \"choice\": the 0-based choice index."
+                        }
+                    },
+                    "oneOf": [
+                        {
+                            "required": [
+                                "choice"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "index"
+                            ]
+                        }
+                    ],
+                    "additionalProperties": false
+                },
+                "label": {
+                    "type": "string",
+                    "description": "The name shown on the MPC (up to 24 characters a line, two lines with \n); \"\" hides it. Defaults to the parameter's name."
+                },
+                "element": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "A ui-library element of the widget's type: knob, fader, switch, button, slider, label (for text), meter, plotter, envelope or path."
+                },
+                "scale": {
+                    "type": "integer",
+                    "minimum": 25,
+                    "maximum": 200,
+                    "default": 100,
+                    "description": "Draws this control's element at this percentage of its own size, on this control only (the element file is unchanged). Knob, button and fader controls with an \"element\": a knob's diameter, ticks and value text; a button's width, height, corner, shadow and caption; a fader's length. Each size stays within what the element format allows."
+                },
+                "labelStyle": {
+                    "type": "object",
+                    "description": "The name label's font, style, size, align, dx, dy and colour (8-digit ARGB hex) (knob, fader, switch and button)."
+                },
+                "min": {
+                    "type": "number",
+                    "description": "Plotter only: the lowest value drawn."
+                },
+                "max": {
+                    "type": "number",
+                    "description": "Plotter only: the highest value drawn."
+                },
+                "envelope": {
+                    "type": "string",
+                    "enum": [
+                        "AD",
+                        "AHDS",
+                        "ADSR",
+                        "AHDSR",
+                        "ADSFR",
+                        "DADSR",
+                        "DAHDSR",
+                        "DADDSR"
+                    ],
+                    "default": "ADSR",
+                    "description": "Envelope only: which stages it has."
+                },
+                "params": {
+                    "type": "object",
+                    "description": "Envelope only: the parameter of each stage, e.g. {\"attack\": \"Attack\", \"decay\": \"Decay\", \"sustain\": \"Sustain\", \"release\": \"Release\"}. Stage names: delay, attack, hold, decay1, level1, decay, sustain, fade, release, decayFromEnd.",
+                    "additionalProperties": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Path only: m x y, l x y, q x1 y1 x2 y2, c x1 y1 x2 y2 x3 y3 and z commands, in px from the box's top-left corner."
+                },
+                "colour": {
+                    "type": "string",
+                    "pattern": "^[0-9a-fA-F]{8}$",
+                    "description": "Path only: the fill colour, ARGB hex."
+                },
+                "opacity": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Path only: 0 (clear) to 1."
+                }
+            },
+            "additionalProperties": false,
+            "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "widget": {
+                                "const": "text"
+                            }
+                        },
+                        "required": [
+                            "widget"
+                        ]
+                    },
+                    "then": {
+                        "required": [
+                            "text"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "widget": {
+                                "enum": [
+                                    "slider",
+                                    "knob",
+                                    "fader",
+                                    "switch",
+                                    "button",
+                                    "plotter",
+                                    "meter",
+                                    "readout"
+                                ]
+                            }
+                        }
+                    },
+                    "then": {
+                        "required": [
+                            "param"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "required": [
+                            "polarity"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "widget": {
+                                "enum": [
+                                    "knob",
+                                    "fader"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "widget"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "widget": {
+                                "const": "envelope"
+                            }
+                        },
+                        "required": [
+                            "widget"
+                        ]
+                    },
+                    "then": {
+                        "required": [
+                            "params"
+                        ]
+                    }
+                }
+            ]
+        },
+        "art": {
+            "type": "object",
+            "description": "A picture on the page, over the background and under the controls: a still image, a film strip whose frame follows a parameter, or an animated film strip. Takes no touches.",
+            "required": [
+                "image",
+                "x",
+                "y",
+                "w",
+                "h"
+            ],
+            "properties": {
+                "image": {
+                    "type": "string",
+                    "pattern": "\\.png$",
+                    "description": "PNG file name from the project's assets/ folder. With frames: a vertical film strip, frame 0 at the top."
+                },
+                "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1280,
+                    "description": "Left edge on the 1280 x 628 page (slot columns start at 23, 343, 663, 983)."
+                },
+                "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 628,
+                    "description": "Top edge (slot rows start at 45, 196, 346, 497)."
+                },
+                "w": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "Width in page pixels (x + w <= 1280)."
+                },
+                "h": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "Height in page pixels (y + h <= 628)."
+                },
+                "param": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Parameter whose value picks the frame (one frame per choice for choice and bool parameters). Needs frames >= 2."
+                },
+                "frames": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Frames in the film strip. 2 or more with param or animated; omit for a still image."
+                },
+                "animated": {
+                    "type": "boolean",
+                    "description": "Cycle through the frames continuously instead of following a parameter."
+                },
+                "visibleWhen": {
+                    "type": "object",
+                    "description": "Show this picture only while a choice/bool parameter has a given value.",
+                    "required": [
+                        "param"
+                    ],
+                    "properties": {
+                        "param": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "Name of the choice or bool parameter to test."
+                        },
+                        "choice": {
+                            "type": "string",
+                            "description": "The choice label that makes this control visible (e.g. \"Dual\"; for bool parameters \"Off\"/\"On\")."
+                        },
+                        "index": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "description": "Alternative to \"choice\": the 0-based choice index."
+                        }
+                    },
+                    "oneOf": [
+                        {
+                            "required": [
+                                "choice"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "index"
+                            ]
+                        }
+                    ],
+                    "additionalProperties": false
+                }
+            },
+            "additionalProperties": false
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": "AlphaBox_Knob",
+  "type": "knob",
+  "base": "cyan",
+  "size": 90,
+  "colours": {
+    "body": "ff262a30",
+    "secondary": "ff262a30",
+    "track": "ff363b43",
+    "accent": "ff19c6e0",
+    "pointer": "ffe4e7ea",
+    "outline": "ff15171a"
+  },
+  "outlineWidth": 1,
+  "shadow": 0,
+  "highlight": 0,
+  "pointerLength": 0.85,
+  "valueSize": 22,
+  "valueColour": "ffe4e7ea"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "AlphaBox",
+  "manufacturer": "Frogspasm",
+  "version": "1.8.0",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "FMOg",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/alphabox-arm32.so",
+  "file64": "VST/alphabox-arm64.so",
+  "description": "AlphaBox: a 6-voice one-DCO-per-voice poly synth (saw, PWM pulse, sub, noise; resonant LPF + HPF; 4-stage envelope; LFO; stereo chorus), inspired by mid-80s Alpha-style polys.",
+  "author": "Frogspasm",
+  "url": "",
+  "license": "MIT"
+}

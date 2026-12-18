@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": "AlphaBox_Knob",
+  "type": "knob",
+  "base": "cyan",
+  "source": "faa5b9429b2f3689ca8af54c35b162774500e5349d55efcb81eccfc98065ad6c",
+  "renderer": 3,
+  "valueStyle": null,
+  "assets": {
+    "knob_uni": {
+      "file": "knob_uni.png",
+      "width": 90,
+      "height": 90,
+      "frames": 127
+    },
+    "knob_bi": {
+      "file": "knob_bi.png",
+      "width": 90,
+      "height": 90,
+      "frames": 127
+    }
+  }
+}

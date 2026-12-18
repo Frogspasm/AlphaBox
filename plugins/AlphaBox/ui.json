@@ -1,0 +1,1377 @@
+{
+  "kit": {
+    "theme": "cyan",
+    "accent": "ff19c6e0"
+  },
+  "style": {
+    "background": "ff1c1f23",
+    "accent": "ff19c6e0",
+    "text": "ffe4e7ea",
+    "muted": "ff8e959e",
+    "switchOffText": "ff8e959e"
+  },
+  "drawnBy": {
+    "param": "Screen Draw",
+    "choice": "Overlay"
+  },
+  "pages": [
+    {
+      "name": "DCO",
+      "background": "page_dco.png",
+      "controls": [
+        {
+          "param": "Saw",
+          "widget": "fader",
+          "element": "AlphaBox_Fader",
+          "label": "SAW",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 24,
+          "touch": {
+            "x": -5,
+            "y": -19,
+            "w": 296,
+            "h": 144
+          }
+        },
+        {
+          "param": "Pulse",
+          "widget": "fader",
+          "element": "AlphaBox_Fader",
+          "label": "PULSE",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 24,
+          "touch": {
+            "x": -9,
+            "y": -19,
+            "w": 296,
+            "h": 144
+          }
+        },
+        {
+          "param": "Sub",
+          "widget": "fader",
+          "element": "AlphaBox_Fader",
+          "label": "SUB",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 24,
+          "touch": {
+            "x": -13,
+            "y": -19,
+            "w": 296,
+            "h": 144
+          }
+        },
+        {
+          "param": "Noise",
+          "widget": "fader",
+          "element": "AlphaBox_Fader",
+          "label": "NOISE",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 24,
+          "touch": {
+            "x": -17,
+            "y": -19,
+            "w": 296,
+            "h": 144
+          }
+        },
+        {
+          "param": "Saw Wave",
+          "widget": "readout",
+          "overlay": "menu",
+          "label": "SAW WAVE",
+          "labelPos": "top",
+          "w": 260,
+          "h": 72,
+          "dx": 9,
+          "dy": 22,
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 24,
+            "align": "centre",
+            "colour": "ffe4e7ea"
+          },
+          "panelColour": "ff262a30",
+          "edgeColour": "ff19c6e0",
+          "touch": {
+            "x": 11,
+            "y": 39,
+            "w": 264,
+            "h": 54
+          }
+        },
+        {
+          "param": "Pulse Wave",
+          "widget": "readout",
+          "overlay": "menu",
+          "label": "PULSE WAVE",
+          "labelPos": "top",
+          "w": 260,
+          "h": 72,
+          "dx": 9,
+          "dy": 22,
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 24,
+            "align": "centre",
+            "colour": "ffe4e7ea"
+          },
+          "panelColour": "ff262a30",
+          "edgeColour": "ff19c6e0",
+          "touch": {
+            "x": 7,
+            "y": 39,
+            "w": 264,
+            "h": 54
+          }
+        },
+        {
+          "param": "Sub Wave",
+          "widget": "readout",
+          "overlay": "menu",
+          "label": "SUB WAVE",
+          "labelPos": "top",
+          "w": 260,
+          "h": 72,
+          "dx": 9,
+          "dy": 22,
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 24,
+            "align": "centre",
+            "colour": "ffe4e7ea"
+          },
+          "panelColour": "ff262a30",
+          "edgeColour": "ff19c6e0",
+          "touch": {
+            "x": 3,
+            "y": 39,
+            "w": 264,
+            "h": 54
+          }
+        },
+        {
+          "param": "Range",
+          "widget": "switch",
+          "element": "AlphaBox_Switch",
+          "label": "RANGE",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "touch": {
+            "x": -1,
+            "y": 40,
+            "w": 264,
+            "h": 52,
+            "cols": 4
+          },
+          "dy": 22
+        },
+        {
+          "param": "Pulse Width",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "PULSE W",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 12,
+          "touch": {
+            "x": -5,
+            "y": -8,
+            "w": 296,
+            "h": 122
+          }
+        },
+        {
+          "param": "PWM Depth",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "PWM DEPTH",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 12,
+          "touch": {
+            "x": -9,
+            "y": -8,
+            "w": 296,
+            "h": 122
+          }
+        },
+        {
+          "param": "PWM Source",
+          "widget": "switch",
+          "element": "AlphaBox_Switch",
+          "label": "PWM SRC",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "touch": {
+            "x": 3,
+            "y": 0,
+            "w": 264,
+            "h": 104,
+            "cols": 1
+          },
+          "dy": 12
+        },
+        {
+          "param": "Tune",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "TUNE",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "polarity": "bipolar",
+          "dy": 12,
+          "touch": {
+            "x": -17,
+            "y": -8,
+            "w": 296,
+            "h": 122
+          }
+        },
+        {
+          "param": "LFO Pitch",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "LFO PITCH",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 6,
+          "touch": {
+            "x": -5,
+            "y": -3,
+            "w": 296,
+            "h": 112
+          }
+        },
+        {
+          "param": "Env Pitch",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "ENV PITCH",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "polarity": "bipolar",
+          "dy": 6,
+          "touch": {
+            "x": -9,
+            "y": -3,
+            "w": 296,
+            "h": 112
+          }
+        },
+        {
+          "param": "Portamento",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "PORTA",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 6,
+          "touch": {
+            "x": -13,
+            "y": -3,
+            "w": 296,
+            "h": 112
+          }
+        },
+        {
+          "param": "Bend Range",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "BEND",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 6,
+          "touch": {
+            "x": -17,
+            "y": -3,
+            "w": 296,
+            "h": 112
+          }
+        }
+      ],
+      "qlinkBanks": "rows",
+      "art": [
+        {
+          "image": "marker_p0_0.png",
+          "x": 160,
+          "y": 622,
+          "w": 16,
+          "h": 4,
+          "visibleWhen": {
+            "param": "Screen Draw",
+            "choice": "Overlay"
+          }
+        },
+        {
+          "image": "marker_p0_1.png",
+          "x": 480,
+          "y": 622,
+          "w": 16,
+          "h": 4,
+          "visibleWhen": {
+            "param": "Screen Draw",
+            "choice": "Overlay"
+          }
+        },
+        {
+          "image": "marker_p0_2.png",
+          "x": 800,
+          "y": 622,
+          "w": 16,
+          "h": 4,
+          "visibleWhen": {
+            "param": "Screen Draw",
+            "choice": "Overlay"
+          }
+        },
+        {
+          "image": "marker_p0_3.png",
+          "x": 1120,
+          "y": 622,
+          "w": 16,
+          "h": 4,
+          "visibleWhen": {
+            "param": "Screen Draw",
+            "choice": "Overlay"
+          }
+        }
+      ],
+      "qlinkBounds": [
+        [
+          8,
+          48,
+          1264,
+          148
+        ],
+        [
+          8,
+          216,
+          1264,
+          111
+        ],
+        [
+          8,
+          346,
+          1264,
+          128
+        ],
+        [
+          8,
+          496,
+          1264,
+          118
+        ]
+      ],
+      "drawnButtons": [
+        {
+          "param": "Prog Prev",
+          "x": 596,
+          "y": 0,
+          "w": 60,
+          "h": 48
+        },
+        {
+          "param": "Prog Next",
+          "x": 1206,
+          "y": 0,
+          "w": 60,
+          "h": 48
+        }
+      ]
+    },
+    {
+      "name": "VCF-VCA",
+      "background": "page_vcf.png",
+      "controls": [
+        {
+          "param": "Cutoff",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "CUTOFF",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 34,
+          "touch": {
+            "x": -5,
+            "y": -29,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "Resonance",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "RES",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 34,
+          "touch": {
+            "x": -9,
+            "y": -29,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "Env Amount",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "ENV AMT",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "polarity": "bipolar",
+          "dy": 34,
+          "touch": {
+            "x": -13,
+            "y": -29,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "LFO Filter",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "LFO VCF",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 34,
+          "touch": {
+            "x": -17,
+            "y": -29,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "Key Follow",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "KEY FOLLOW",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 80,
+          "touch": {
+            "x": -5,
+            "y": -30,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "HPF",
+          "widget": "switch",
+          "element": "AlphaBox_Switch",
+          "label": "HPF",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "touch": {
+            "x": 7,
+            "y": 0,
+            "w": 264,
+            "h": 104,
+            "cols": 2
+          },
+          "dy": 80
+        },
+        {
+          "param": "VCA Mode",
+          "widget": "switch",
+          "element": "AlphaBox_Switch",
+          "label": "VCA MODE",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "touch": {
+            "x": 3,
+            "y": 0,
+            "w": 264,
+            "h": 104,
+            "cols": 1
+          },
+          "dy": 80
+        },
+        {
+          "param": "Volume",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "VOLUME",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 80,
+          "touch": {
+            "x": -17,
+            "y": -30,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "Vel Pitch",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "VEL PITCH",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 126,
+          "touch": {
+            "x": -5,
+            "y": -30,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "Vel Env",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "VEL ENV",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 126,
+          "touch": {
+            "x": -9,
+            "y": -30,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "Vel Filter",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "VEL VCF",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 126,
+          "touch": {
+            "x": -13,
+            "y": -30,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "Vel Amp",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "VEL VCA",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 126,
+          "touch": {
+            "x": -17,
+            "y": -30,
+            "w": 296,
+            "h": 166
+          }
+        }
+      ],
+      "qlinkBanks": "rows",
+      "art": [
+        {
+          "image": "marker_p1_0.png",
+          "x": 160,
+          "y": 622,
+          "w": 16,
+          "h": 4,
+          "visibleWhen": {
+            "param": "Screen Draw",
+            "choice": "Overlay"
+          }
+        },
+        {
+          "image": "marker_p1_1.png",
+          "x": 480,
+          "y": 622,
+          "w": 16,
+          "h": 4,
+          "visibleWhen": {
+            "param": "Screen Draw",
+            "choice": "Overlay"
+          }
+        },
+        {
+          "image": "marker_p1_2.png",
+          "x": 800,
+          "y": 622,
+          "w": 16,
+          "h": 4,
+          "visibleWhen": {
+            "param": "Screen Draw",
+            "choice": "Overlay"
+          }
+        },
+        {
+          "image": "marker_p1_3.png",
+          "x": 1120,
+          "y": 622,
+          "w": 16,
+          "h": 4,
+          "visibleWhen": {
+            "param": "Screen Draw",
+            "choice": "Overlay"
+          }
+        }
+      ],
+      "qlinkBounds": [
+        [
+          8,
+          48,
+          1264,
+          170
+        ],
+        [
+          8,
+          242,
+          1264,
+          172
+        ],
+        [
+          8,
+          438,
+          1264,
+          172
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "drawnButtons": [
+        {
+          "param": "Prog Prev",
+          "x": 596,
+          "y": 0,
+          "w": 60,
+          "h": 48
+        },
+        {
+          "param": "Prog Next",
+          "x": 1206,
+          "y": 0,
+          "w": 60,
+          "h": 48
+        }
+      ]
+    },
+    {
+      "name": "ENV",
+      "background": "page_env.png",
+      "controls": [
+        {
+          "param": "T1 Attack",
+          "widget": "fader",
+          "element": "AlphaBox_Fader",
+          "label": "T1 ATK",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 85,
+          "touch": {
+            "x": -5,
+            "y": -80,
+            "w": 296,
+            "h": 267
+          }
+        },
+        {
+          "param": "T2",
+          "widget": "fader",
+          "element": "AlphaBox_Fader",
+          "label": "T2",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 85,
+          "touch": {
+            "x": -9,
+            "y": -80,
+            "w": 296,
+            "h": 267
+          }
+        },
+        {
+          "param": "T3",
+          "widget": "fader",
+          "element": "AlphaBox_Fader",
+          "label": "T3",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 85,
+          "touch": {
+            "x": -13,
+            "y": -80,
+            "w": 296,
+            "h": 267
+          }
+        },
+        {
+          "param": "T4 Release",
+          "widget": "fader",
+          "element": "AlphaBox_Fader",
+          "label": "T4 REL",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 85,
+          "touch": {
+            "x": -17,
+            "y": -80,
+            "w": 296,
+            "h": 267
+          }
+        },
+        {
+          "param": "L1",
+          "widget": "fader",
+          "element": "AlphaBox_Fader",
+          "label": "L1",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 229,
+          "touch": {
+            "x": -5,
+            "y": -80,
+            "w": 296,
+            "h": 267
+          }
+        },
+        {
+          "param": "L2",
+          "widget": "fader",
+          "element": "AlphaBox_Fader",
+          "label": "L2",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 229,
+          "touch": {
+            "x": -9,
+            "y": -80,
+            "w": 296,
+            "h": 267
+          }
+        },
+        {
+          "param": "L3 Sustain",
+          "widget": "fader",
+          "element": "AlphaBox_Fader",
+          "label": "L3 SUS",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 229,
+          "touch": {
+            "x": -13,
+            "y": -80,
+            "w": 296,
+            "h": 267
+          }
+        },
+        {
+          "param": "Env Key",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "ENV KEY",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 229,
+          "touch": {
+            "x": -17,
+            "y": -80,
+            "w": 296,
+            "h": 267
+          }
+        }
+      ],
+      "qlinkBanks": "rows",
+      "art": [
+        {
+          "image": "marker_p2_0.png",
+          "x": 160,
+          "y": 622,
+          "w": 16,
+          "h": 4,
+          "visibleWhen": {
+            "param": "Screen Draw",
+            "choice": "Overlay"
+          }
+        },
+        {
+          "image": "marker_p2_1.png",
+          "x": 480,
+          "y": 622,
+          "w": 16,
+          "h": 4,
+          "visibleWhen": {
+            "param": "Screen Draw",
+            "choice": "Overlay"
+          }
+        },
+        {
+          "image": "marker_p2_2.png",
+          "x": 800,
+          "y": 622,
+          "w": 16,
+          "h": 4,
+          "visibleWhen": {
+            "param": "Screen Draw",
+            "choice": "Overlay"
+          }
+        },
+        {
+          "image": "marker_p2_3.png",
+          "x": 1120,
+          "y": 622,
+          "w": 16,
+          "h": 4,
+          "visibleWhen": {
+            "param": "Screen Draw",
+            "choice": "Overlay"
+          }
+        }
+      ],
+      "qlinkBounds": [
+        [
+          8,
+          48,
+          1264,
+          271
+        ],
+        [
+          8,
+          341,
+          1264,
+          273
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "drawnButtons": [
+        {
+          "param": "Prog Prev",
+          "x": 596,
+          "y": 0,
+          "w": 60,
+          "h": 48
+        },
+        {
+          "param": "Prog Next",
+          "x": 1206,
+          "y": 0,
+          "w": 60,
+          "h": 48
+        }
+      ]
+    },
+    {
+      "name": "LFO-FX",
+      "background": "page_lfo.png",
+      "controls": [
+        {
+          "param": "LFO Rate",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "LFO RATE",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 34,
+          "touch": {
+            "x": -5,
+            "y": -29,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "LFO Delay",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "LFO DELAY",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 34,
+          "touch": {
+            "x": -9,
+            "y": -29,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "LFO Wave",
+          "widget": "switch",
+          "element": "AlphaBox_Switch",
+          "label": "LFO WAVE",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "touch": {
+            "x": 3,
+            "y": 1,
+            "w": 264,
+            "h": 104,
+            "cols": 2
+          },
+          "dy": 34
+        },
+        {
+          "param": "Mod Wheel",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "MOD WHEEL",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 34,
+          "touch": {
+            "x": -17,
+            "y": -29,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "Chorus",
+          "widget": "switch",
+          "element": "AlphaBox_Switch",
+          "label": "CHORUS",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "touch": {
+            "x": 11,
+            "y": 0,
+            "w": 264,
+            "h": 104,
+            "cols": 1
+          },
+          "dy": 80
+        },
+        {
+          "param": "Chorus Rate",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "CH RATE",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 80,
+          "touch": {
+            "x": -9,
+            "y": -30,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "Chorus Depth",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "CH DEPTH",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 80,
+          "touch": {
+            "x": -13,
+            "y": -30,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "PWM Rate",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "PWM RATE",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 80,
+          "touch": {
+            "x": -17,
+            "y": -30,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "Aft Vibrato",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "AFT VIB",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 126,
+          "touch": {
+            "x": -5,
+            "y": -30,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "Aft Filter",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "AFT VCF",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 126,
+          "touch": {
+            "x": -9,
+            "y": -30,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "Aft Level",
+          "widget": "knob",
+          "element": "AlphaBox_Knob",
+          "label": "AFT VCA",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 126,
+          "touch": {
+            "x": -13,
+            "y": -30,
+            "w": 296,
+            "h": 166
+          }
+        },
+        {
+          "param": "Key Mode",
+          "widget": "switch",
+          "element": "AlphaBox_Switch",
+          "label": "KEY MODE",
+          "labelStyle": {
+            "font": "Titillium Web",
+            "style": "SemiBold",
+            "size": 22,
+            "colour": "ff8e959e"
+          },
+          "dy": 126,
+          "touch": {
+            "x": -1,
+            "y": -26,
+            "w": 264,
+            "h": 156,
+            "cols": 1
+          }
+        }
+      ],
+      "qlinkBanks": "rows",
+      "art": [
+        {
+          "image": "marker_p3_0.png",
+          "x": 160,
+          "y": 622,
+          "w": 16,
+          "h": 4,
+          "visibleWhen": {
+            "param": "Screen Draw",
+            "choice": "Overlay"
+          }
+        },
+        {
+          "image": "marker_p3_1.png",
+          "x": 480,
+          "y": 622,
+          "w": 16,
+          "h": 4,
+          "visibleWhen": {
+            "param": "Screen Draw",
+            "choice": "Overlay"
+          }
+        },
+        {
+          "image": "marker_p3_2.png",
+          "x": 800,
+          "y": 622,
+          "w": 16,
+          "h": 4,
+          "visibleWhen": {
+            "param": "Screen Draw",
+            "choice": "Overlay"
+          }
+        },
+        {
+          "image": "marker_p3_3.png",
+          "x": 1120,
+          "y": 622,
+          "w": 16,
+          "h": 4,
+          "visibleWhen": {
+            "param": "Screen Draw",
+            "choice": "Overlay"
+          }
+        }
+      ],
+      "qlinkBounds": [
+        [
+          8,
+          48,
+          1264,
+          170
+        ],
+        [
+          8,
+          242,
+          1264,
+          172
+        ],
+        [
+          8,
+          438,
+          1264,
+          172
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "drawnButtons": [
+        {
+          "param": "Prog Prev",
+          "x": 596,
+          "y": 0,
+          "w": 60,
+          "h": 48
+        },
+        {
+          "param": "Prog Next",
+          "x": 1206,
+          "y": 0,
+          "w": 60,
+          "h": 48
+        }
+      ]
+    },
+    {
+      "name": "BANKS",
+      "controls": [],
+      "banks": true,
+      "bankOptions": {
+        "look": "mpc",
+        "corners": 4,
+        "colours": {
+          "panel": "ff262a30",
+          "outline": "ff363b43",
+          "highlight": "ff19c6e0",
+          "name": "ffe4e7ea",
+          "heading": "ff8e959e",
+          "text": "ffe4e7ea",
+          "background": "ff1c1f23"
+        },
+        "textStyle": {
+          "font": "Titillium Web",
+          "style": "SemiBold"
+        },
+        "textSizes": {
+          "title": 26,
+          "name": 34,
+          "bankTile": 29,
+          "progTile": 29,
+          "caption": 28,
+          "page": 29,
+          "status": 24
+        },
+        "litRows": {
+          "face": "ff19c6e0",
+          "text": "ff062a31"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": "AlphaBox_Fader",
+  "type": "fader",
+  "base": "cyan",
+  "source": "f16f9de5e3b476a6797ef63eaf6634ca810dfc74bb76add9437db7f846c31153",
+  "renderer": 3,
+  "valueStyle": null,
+  "assets": {
+    "fader_h_uni": {
+      "file": "fader_h_uni.png",
+      "width": 36,
+      "height": 91,
+      "frames": 127
+    },
+    "fader_h_bi": {
+      "file": "fader_h_bi.png",
+      "width": 36,
+      "height": 91,
+      "frames": 127
+    }
+  }
+}

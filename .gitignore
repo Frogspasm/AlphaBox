@@ -1,0 +1,27 @@
+# Build outputs (per plugin project)
+build/
+dist/
+
+# Locally installed toolchain helpers (zig venv, host_sim binary, docker marker)
+.sdk-tools/
+
+# Users' own plugin projects live here and are tracked whole (source, ui.json, presets, Content/), except
+# their build output. Each plugin's parameter list (build/params.json, written by tools/build.py) is kept, so
+# the UI tools opened from GitHub Pages (an iPad) can open and save plugin layouts.
+!plugins/*/build/
+plugins/*/build/*
+!plugins/*/build/params.json
+plugins/*/dist/
+plugins/*/*.bak
+plugins/*/*.lnk
+
+# Python
+__pycache__/
+*.pyc
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Old versions kept by tools/ui_server.py (backups of saved files, and its trash)
+.ui-backups/
